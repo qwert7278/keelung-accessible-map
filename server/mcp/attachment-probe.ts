@@ -8,6 +8,15 @@ export const attachmentSchemas={
  create_report:schemas.create_report.extend({photo_token:schemas.create_report.shape.photo_token.optional(),photo_file:photoFile.optional()}).refine(v=>Number(!!v.photo_token)+Number(!!v.photo_file)===1),
  add_observation:schemas.add_observation.extend({photo_file:photoFile.optional()}).refine(v=>Number(!!v.photo_token)+Number(!!v.photo_file)<=1),
 };
+// Chat clients must see an explicit required file input. Zod refinements are not
+// represented in JSON Schema; the internal token/file XOR alone advertised both
+// fields as optional and allowed clients to invoke create_report without a file.
+// Keep token-based handoffs internal for existing callers and retries.
+export const attachmentToolSchemas={
+ ...schemas,
+ create_report:schemas.create_report.omit({photo_token:true}).extend({photo_file:photoFile}),
+ add_observation:schemas.add_observation.omit({photo_token:true}).extend({photo_file:photoFile.optional()}),
+};
 export function hasAttachment(name:ToolName,input:unknown){return (name==='create_report'||name==='add_observation')&&typeof input==='object'&&input!==null&&Object.hasOwn(input,'photo_file');}
 export function inspectAttachment(name:ToolName,input:unknown){
  if(name!=='create_report'&&name!=='add_observation')throw new RoadError('INVALID_INPUT');

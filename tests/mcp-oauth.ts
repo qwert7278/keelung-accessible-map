@@ -35,6 +35,9 @@ for(const tool of list.tools){
   assert.match(tool.description||'',/do not call create_report without a photo/);
   const photo=tool.inputSchema.properties?.photo_file as {type:string;required:string[]};
   assert.equal(photo.type,'object');assert(photo.required.includes('download_url'));assert(photo.required.includes('file_id'));
+  assert.deepEqual(Object.keys((photo as unknown as {properties:object}).properties).sort(),['download_url','file_id','file_name','mime_type']);
+  assert(!tool.inputSchema.properties?.photo_token);
+  if(tool.name==='create_report')assert(tool.inputSchema.required?.includes('photo_file'));
  }
 }await mcp.close();ok('official MCP discovery exposes five OAuth tools and fileParams metadata with actionable attachment requirements');
 const fetchBefore=globalThis.fetch;let requests=0;

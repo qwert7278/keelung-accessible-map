@@ -1,8 +1,12 @@
 import assert from 'node:assert/strict';
 import {randomUUID} from 'node:crypto';
-import {attachmentSchemas,hasAttachment,inspectAttachment} from '../server/mcp/attachment-probe.js';
+import {attachmentSchemas,attachmentToolSchemas,hasAttachment,inspectAttachment} from '../server/mcp/attachment-probe.js';
 const file={download_url:'https://example.com/test.jpg?secret=never-log',file_id:'private-file-id',mime_type:'image/jpeg',file_name:'qa.jpg'};
 const input={operation_id:randomUUID(),photo_file:file,city_id:'TW-KEE',district:'仁愛區',lat:25.13,lng:121.74,title:'Staging structure probe',category:'other',wheelchair_access:'passable',confirmed:true};
+assert(attachmentToolSchemas.create_report.safeParse(input).success);
+assert(!attachmentToolSchemas.create_report.safeParse({...input,photo_file:undefined}).success);
+assert(!attachmentToolSchemas.create_report.safeParse({...input,photo_file:undefined,photo_token:'a'.repeat(43)}).success);
+assert(attachmentSchemas.create_report.safeParse({...input,photo_file:undefined,photo_token:'a'.repeat(43)}).success);
 const result=inspectAttachment('create_report',input);
 assert.equal(result.downloaded,false);assert.equal(result.database_written,false);assert.equal(result.download_url_parse_success,true);assert.equal(result.file_id_present,true);
 for(const secret of [file.download_url,file.file_id,file.file_name,'never-log'])assert(!JSON.stringify(result).includes(secret));
