@@ -21,7 +21,7 @@ export function safeError(error:unknown){
  const text=error instanceof Error?error.message:'';
  const codes=['AUTH_REQUIRED','FORBIDDEN','INVALID_INPUT','NOT_FOUND','LOCATION_MISMATCH','LOCATION_AMBIGUOUS','LOCATION_SEARCH_UNAVAILABLE','PHOTO_REQUIRED','PHOTO_TOKEN_INVALID','PHOTO_TOKEN_EXPIRED','CONFIRMATION_REQUIRED','IDEMPOTENCY_CONFLICT','RATE_LIMITED','SERVICE_UNAVAILABLE'];
  const code=error instanceof SyntaxError?'INVALID_INPUT':codes.find(c=>text===c)||(/頻繁|額度|未完成的照片/.test(text)?'RATE_LIMITED':/invalid|syntax/i.test(text)?'INVALID_INPUT':'SERVICE_UNAVAILABLE');
- return {code,message:code==='SERVICE_UNAVAILABLE'?'服務暫時無法使用，請稍後重試。':code==='IDEMPOTENCY_CONFLICT'?'這次操作已使用不同內容，請重新確認。':'請確認權限、位置與輸入資料後重試。'};
+ return {code,message:code==='PHOTO_REQUIRED'?'建案工具未收到照片附件，案件尚未建立。請透過 photo_file 傳入使用者原始附件，或提供已完成上傳的 photo_token；若對話平台未提供可用附件，請明確說明此限制，不要省略照片反覆重試、臆造檔案路徑或使用替代圖片。':code==='SERVICE_UNAVAILABLE'?'服務暫時無法使用，請稍後重試。':code==='IDEMPOTENCY_CONFLICT'?'這次操作已使用不同內容，請重新確認。':'請確認權限、位置與輸入資料後重試。'};
 }
 export interface Backend {
  rpc(name:string,args:Record<string,unknown>):Promise<PublicRow>;
