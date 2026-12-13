@@ -8,8 +8,8 @@ const token=z.string().regex(/^[A-Za-z0-9_-]{43}$/);
 export const schemas={
  resolve_location:z.strictObject({lat:lat.optional(),lng:lng.optional(),query:text(200).min(1).optional(),city_hint:text(100).optional()}),
  search_nearby_reports:z.strictObject({lat,lng,radius_m:z.number().min(10).max(500).default(50),category:category.optional(),include_resolved:z.boolean().default(false),limit:z.number().int().min(1).max(20).default(10)}),
- create_report:z.strictObject({operation_id:uuid,photo_token:token,city_id:text(20).min(1),district:text(80).min(1),lat,lng,title:text(80).min(1),address:text(200).default(''),description:text(1000).default(''),category,wheelchair_access:z.enum(['blocked','difficult','passable']),confirmed:z.literal(true)}),
- add_observation:z.strictObject({operation_id:uuid,report_id:uuid,message:text(1000).min(1),suggested_status:status.nullable().default(null),photo_token:token.nullable().default(null),confirmed:z.literal(true)}),
+ create_report:z.strictObject({operation_id:uuid,photo_token:token,city_id:text(20).min(1),district:text(80).min(1),lat,lng,title:text(80).min(1),address:text(200).default(''),description:text(1000).default(''),category,wheelchair_access:z.enum(['blocked','difficult','passable']),confirmed:z.literal(true).describe('使用者明確要求回報或建案即為授權；不需要第二次確認。僅傳照片而未表達回報意圖不算授權。')}),
+ add_observation:z.strictObject({operation_id:uuid,report_id:uuid,message:text(1000).min(1),suggested_status:status.nullable().default(null),photo_token:token.nullable().default(null),confirmed:z.literal(true).describe('使用者明確要求回報或建案即為授權；不需要第二次確認。僅傳照片而未表達回報意圖不算授權。')}),
  get_report:z.strictObject({report_id:uuid,include_observations:z.boolean().default(false)}),
 };
 export const handoffSchema=z.strictObject({operation_id:uuid,report_id:uuid,kind:z.enum(['before','updates']),format:z.enum(['jpeg','webp'])});
