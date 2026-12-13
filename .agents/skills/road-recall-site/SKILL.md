@@ -1,23 +1,23 @@
 ---
 name: road-recall-site
-description: Maintain only the Road Recall project in this repository, including local preview, scoped code review, Supabase migrations, and GitHub main to Vercel releases. Use its project memo; ChatGPT Sites is archived.
+description: Maintain the Road Tag repository. Use for Road Tag code changes, Supabase migrations, or GitHub main to Vercel release work.
 ---
 
 # Road Recall 維護
 
-僅適用 `C:\Users\qwert\Desktop\Road Recall system`。先讀 [專案備忘](../../../docs/PROJECT_MEMO.md)；按任務需要讀其中連結的流程／網域文件，不把其他專案套入此流程。
+適用本 repo 的雲端主工作區與本機唯一工作目錄 `C:\Users\qwert\Desktop\Road Recall system`。日常以雲端開發，GitHub 工作分支保存共同版本。需要專案層永久邊界時使用 [專案備忘](../../../docs/PROJECT_MEMO.md)，其他流程／網域／安全文件只在任務相關時載入。撰寫或改寫 Agent 任務 prompt 時，遵循 Memo 的 **Goal / Context / Constraints / Completion Criteria** 四層結構，不加入固定的全 repo 掃描、全文件預讀或全測試 itinerary。
 
 ## 來源與範圍
 
 - 唯一可編輯來源是本 repo；GitHub `main` 是唯一正式版本，Vercel 是唯一網站發布端。ChatGPT Sites 已封存為 owner-only，不編輯、不合併、不建立 publisher、不再發布。
-- 開工核對 Git branch／status／HEAD／遠端 main、相關 diff、build entry 和實際路由。保留其他未提交工作；不整批 stage、reset 或擅自切換落後 main。
+- 只在任務會受到版本、路由、build entry 或發布狀態影響時核對相關 Git／路由資訊。保留其他未提交工作；不整批 stage、reset 或擅自切換落後 main。
 - 不手改 `dist/` 或 Sites 歷史目錄。不要以 localhost port 推斷來源；啟動／複用預覽前確認目錄與頁面。
 - 保持小幅修改、現有架構與清楚文件；避免新增不必要框架、服務及第二套維護規則。
 
 ## 本地驗證與正式發布
 
 - 本地修改 → 適當檢查與預覽 → 使用者確認此次版本 → 精確提交並更新 GitHub `main` → 驗證 Vercel Production。除非本次已有明確發布授權，預覽後不要直接推送。
-- app 變更跑 lint／test／build；UI 另核對指定頁面桌面與手機，資料庫變更加負向授權檢查。文件-only 不需重跑 app tests。
+- 驗證方式按改動風險與影響範圍決定；需要時使用 lint／受影響測試／build。UI 核對相關桌面與手機行為，資料庫授權變更加負向測試；跨模組、release-critical 或安全敏感變更再擴大 regression。文件-only 不需重跑 app tests。
 - push 後回讀遠端 main SHA，確認 Production READY、SHA 及正式網域頁面；Preview 或 push 成功不等於上線完成。發布紀錄列 commit、URL、測試及 migration 狀態。
 
 ## Supabase 與產品約束

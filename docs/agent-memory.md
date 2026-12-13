@@ -1,7 +1,9 @@
 # Road Recall 專案記憶：已知坑與標準流程
 
-更新日期：2026-10-02  
-適用範圍：`C:\Users\qwert\Desktop\Road Recall system` 的網站、GitHub、Vercel、ChatGPT Sites 與驗收工作。
+更新日期：2026-12-13  
+適用範圍：本 repo 的雲端主工作區及本機唯一目錄 `C:\Users\qwert\Desktop\Road Recall system`。
+
+最新開發決策：日常以雲端開發、GitHub 工作分支保存共同版本；本機僅保留一個開發入口。兩端接續先保存未提交修改，再更新同一工作分支。下方歷史記錄中的「本地主 repo」不再限定只能由電腦編輯。單一目錄與整合紀錄見 [工作區整合](workspace-consolidation.md)。正式發布仍須確認此次版本後才更新 main。
 
 這份文件記錄已觀察到的專案事實與重複踩坑。它不是把舊部署狀態永久當成現況；每次執行時仍須重新檢查分支、commit、部署與正式網址。
 
@@ -41,7 +43,7 @@ ChatGPT Sites 僅保留 owner 存取的歷史版本，不再編輯、同步、�
 
 ### 3. 驗收不能停在程式編譯
 
-主 repo 目前的常用檢查：
+主 repo 的常用檢查包括：
 
 ```powershell
 npm run lint
@@ -49,7 +51,7 @@ npm test
 npm run build
 ```
 
-涉及瀏覽器 UI 時，另以本機或 Preview 驗證實際路由、桌面/手機、鍵盤和頁面文字；涉及後端授權時須有負向測試。單純文件/skill 變更不必為了形式重跑完整應用程式測試，但要驗證 Markdown 連結、檔案路徑和 skill 格式。
+這些是可用工具，不是每次修改都必跑的固定儀式。依本次改動的風險、共用程度與影響範圍選擇驗證；跨模組、release-critical、安全／資料庫或共用基礎設施變更再擴大到完整 regression。涉及瀏覽器 UI 時，驗證實際路由與相關桌面／手機行為；涉及後端授權時要有負向測試。單純文件／skill 變更不需為了形式重跑完整應用程式測試，但要驗證 Markdown 連結、檔案路徑和 skill 格式。
 
 ### 4. Supabase 權限和資料安全
 
@@ -79,15 +81,18 @@ npm run build
 - 文案描述這是民眾公共回報與紀錄平台，可協助政府掌握問題；不可暗示案件已正式送達政府、政府正在處理或地圖能保證安全導航。
 - 管理者操作與公開瀏覽分清楚；主操作按鈕 hover/focus 必須保持可讀，不能讓文字因變深背景而消失。
 
-## 每次工作流程
+## Agent 任務提示與完成原則（GPT-6 Astra）
 
-1. 讀本檔與 repo-local skill，確認 user 要改的是首頁、地圖、管理頁、後端或發佈。
-2. 檢查 Git branch/status/SHA、路由/build 入口、涉及的部署目標；不覆蓋未提交工作。
-3. 在唯一主 repo 原始碼中做最小、可審查修改；外部平台只作發布端。
-4. 執行與改動匹配的 lint/test/build 和安全檢查。
-5. 本機先驗證指定頁面；部署時按 Preview → 使用者驗收 → Production，或依當次已授權的發布流程執行。
-6. 唯一正式目標 read-back：Vercel Production 與正式網址，核對 GitHub main SHA。ChatGPT Sites 不在發布清單內。
-7. 結尾回報：改了哪些原始碼/文件、驗證結果、主幹/Preview/Production/Sites 各自狀態、尚待使用者提供的外部設定（若有）。
+Road Tag 不再要求每個任務遵循固定的 1～7 步 itinerary。後續 code review、修 bug、功能迭代、重構與發佈 prompt，統一優先使用四層結構：
+
+- **Goal／目標**：說清楚要達成的結果或要修正的行為，不把掃完整 repo、先讀全部文件、先列完整計畫當成固定前置要求。
+- **Context／上下文**：只給本次任務相關的現況、檔案、行為、已知問題與必要背景；架構、資料庫、安全、部署文件按相關性再讀。
+- **Constraints／約束**：列出不能破壞的產品、安全、相容性與正式環境邊界。強制性的 `MUST`／`NEVER`／`STOP AND ASK` 只留給高風險、不可逆或需要產品決策的事項。
+- **Completion Criteria／完成條件**：定義什麼才算完成。通常包含要求的行為已實作或問題已修正、使用相稱方法完成驗證、本次變更造成的失敗已處理、結果或 diff 已檢查；驗證強度依風險與影響範圍決定。
+
+Agent 應自行判斷需要讀哪些檔案、探索哪些依賴、跑哪些測試。安全的本地檢查、修改與重跑受影響測試可直接進行，不必每一步請示。只有真正的產品取捨、不可逆 Production 操作、資料破壞、密鑰／計費／DNS 等高影響變更，或外部影響不明時，才需要停下來取得決策。
+
+`AGENTS.md`、專案 MD、repo-local Skills 與 task prompts 應定期重新審核：縮短 skill description、縮窄觸發條件、避免互相矛盾，並採 progressive disclosure。根文件只提供足夠的路由與永久邊界，細節在任務需要時再載入。完整短版規範以 [PROJECT_MEMO.md](PROJECT_MEMO.md) 的「GPT-6 Astra 提示詞與 Agent 指引規範」為準。
 
 ## 2026-10-01 歷史發佈基線
 

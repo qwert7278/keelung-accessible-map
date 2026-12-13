@@ -2591,3 +2591,21 @@ h1 { letter-spacing: 0; line-height: 1.4; }
  .report-list-filters { grid-template-columns:minmax(0,1fr) 125px; }
  .report-list-item .report-card { gap:10px; }
 }
+
+/* Preserve the local tablet action layout alongside the newer compact phone form. */
+@media (min-width: 701px) and (max-width: 899px) {
+  :root { --mobile-report-clearance: calc(52px + max(10px, env(safe-area-inset-bottom)) + 30px); }
+  main { padding-bottom: var(--mobile-report-clearance); }
+  .mobile-report-cta {
+    position: fixed; z-index: 1200; left: 12px; right: 12px;
+    bottom: max(10px, env(safe-area-inset-bottom));
+    display: inline-flex; width: calc(100% - 24px); min-height: 52px;
+    justify-content: center; box-shadow: 0 5px 22px #16382e35;
+  }
+  .site-footer { padding-bottom: calc(var(--mobile-report-clearance) + 4px); }
+  .report-form .form-actions {
+    position: sticky; bottom: 0; z-index: 500; background: #fff;
+    padding-bottom: max(12px, env(safe-area-inset-bottom));
+  }
+  .report-form .form-actions .button { min-height: 48px; }
+}
