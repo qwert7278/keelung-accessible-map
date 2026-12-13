@@ -2,6 +2,8 @@
 
 本 repo 支援 AI 助理管理的雲端工作區與電腦接續開發，兩端共用 GitHub 原始碼與 Node.js 24（`.nvmrc`）。平板使用者可直接在對話要求助理啟動、修改與檢查，不需要自己的終端。GitHub Codespaces 是可選的另一種編輯入口。
 
+日常以雲端為主。本機唯一開發入口是 `C:\Users\qwert\Desktop\Road Recall system`；共同工作分支為 `codex/roadtag-cloud-development`。舊工作目錄整合與私人素材保存方式見 [單一工作區](workspace-consolidation.md)。
+
 ## AI 助理管理的雲端工作區
 
 由助理在可用的雲端執行環境完成以下操作：

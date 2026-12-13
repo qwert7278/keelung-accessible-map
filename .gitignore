@@ -17,3 +17,6 @@ docs/screenshots/auth-setting.png
 
 # Private SEO exports and reports
 artifacts/seo/
+
+# Local documents, media and historical scratch files retained during consolidation.
+/local-materials/

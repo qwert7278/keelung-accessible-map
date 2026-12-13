@@ -3,13 +3,14 @@ import { createRoot } from 'react-dom/client';
 import { createPortal } from 'react-dom';
 import { CONSENT_EVENT, readConsent, saveConsent } from './utils/consent';
 import './consent.css';
+import { cookieFooterTarget, hideCookieSettings } from './utils/cookie-footer';
 
 function CookieChoices() {
   const [consent, setConsent] = useState(readConsent);
   const [opened, setOpened] = useState(false);
   const [footerTarget, setFooterTarget] = useState<Element | null>(null);
   useEffect(() => {
-    const findFooter = () => setFooterTarget(document.querySelector('footer.site-footer .footer-legal, footer.foot nav') || document.querySelector('footer.site-footer'));
+    const findFooter = () => setFooterTarget(cookieFooterTarget(document));
     findFooter();
     const observer = new MutationObserver(findFooter);
     observer.observe(document.body, { childList: true, subtree: true });
@@ -21,8 +22,7 @@ function CookieChoices() {
     return () => window.removeEventListener(CONSENT_EVENT, update);
   }, []);
   const visible = !consent || opened;
-  const path=window.location.pathname.replace(/\/$/,'');
-  const hideSettings=path==='/admin';
+  const hideSettings = hideCookieSettings(window.location.pathname);
   function choose(enabled: boolean) { setConsent(saveConsent(enabled)); setOpened(false); }
   return <>
     {visible && <aside className="cookie-banner" aria-labelledby="cookie-title">
