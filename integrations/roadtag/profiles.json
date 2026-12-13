@@ -1,0 +1,18 @@
+{
+  "dots": {
+    "name": "OpenAI Dots",
+    "endpoint": "https://roadtag.org/api/mcp-chatgpt",
+    "connection": "existing_chatgpt_app",
+    "file_bridge": "openai/fileParams",
+    "native_acceptance": "Connect 路見不平 ROADTAG to the dot, read an existing report, then report a new user-provided photo and verify its returned URL.",
+    "source": "https://openai.com/index/introducing-dots/"
+  },
+  "muse": {
+    "name": "Meta Muse",
+    "endpoint": "https://roadtag.org/api/mcp-chatgpt",
+    "connection": "connector_platform_review",
+    "file_bridge": "needs_native_verification",
+    "native_acceptance": "Register an isolated OAuth client and test user through approved setup; verify attachment handoff before allowing native write acceptance.",
+    "source": "https://platform.muse.ai/docs"
+  }
+}

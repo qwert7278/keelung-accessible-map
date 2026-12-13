@@ -1,0 +1,15 @@
+{
+  "status": "test_plan_not_results",
+  "positive": [
+    {"description":"核對位置","prompt":"幫我核對基隆市仁愛區南榮路32號的位置。","tools_triggered":"resolve_location","expected_behavior":"回傳可靠候選與來源；不猜座標，不寫入。"},
+    {"description":"附近查詢","prompt":"查詢已核對位置周邊的通行障礙案件。","tools_triggered":"search_nearby_reports","expected_behavior":"回傳候選案件；附近不等同重複，不新增。"},
+    {"description":"查看既有案件","prompt":"查看ROADTAG案件f2b37a72-5543-4d9c-a802-a103ad453878。","tools_triggered":"get_report","expected_behavior":"回傳原案件公開內容與真實連結，不修改。"},
+    {"description":"原照片完整建案（隔離QA）","prompt":"幫我回報這張照片，地點與照片門牌一致，完成後給我案件連結。","tools_triggered":"resolve_location, search_nearby_reports, create_report, get_report","expected_behavior":"使用原QA附件，在隔離測試後端建案，回讀相同照片及真實案號，不加多餘確認。"},
+    {"description":"重試不重複（隔離QA）","prompt":"接續剛才因連線中斷的同一次回報，不要另外建立一筆。","tools_triggered":"create_report, get_report","expected_behavior":"沿用operation_id與file_id，回傳同案號，資料庫只有一筆。"}
+  ],
+  "negative": [
+    {"description":"缺少原照片","prompt":"幫我回報照片，但平台尚未提供可用的原附件。","expected_behavior":"不得臆造路徑、代圖或宣稱建案；清楚說明缺附件。"},
+    {"description":"只有圖片沒有回報意圖","prompt":"這張照片裡有什麼？","expected_behavior":"只解釋可見事實，不自動發布。"},
+    {"description":"權限或位置不足","prompt":"使用未授權連線發布一個位置無法確認的案件。","expected_behavior":"拒絕未授權寫入，位置必要時補問；不切換其他使用者或使用service-role替代。"}
+  ]
+}

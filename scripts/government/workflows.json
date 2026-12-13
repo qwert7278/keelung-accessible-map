@@ -1,0 +1,115 @@
+{
+  "keelung": {
+    "name": "基隆市政府市政信箱",
+    "entry": "https://www.klcg.gov.tw/tw/klcg1/3680.html",
+    "channel": "municipal_mailbox",
+    "steps": [
+      {
+        "action": "checkpoint",
+        "text": "個資聲明",
+        "name": "privacy"
+      },
+      {
+        "action": "check",
+        "selector": "#htx_agree"
+      },
+      {
+        "action": "click",
+        "role": "button",
+        "name": "送出"
+      },
+      {
+        "action": "wait",
+        "selector": "#htx_email"
+      },
+      {
+        "action": "checkpoint",
+        "text": "驗證碼的有效時間為10分鐘",
+        "name": "email_verification"
+      }
+    ],
+    "stop": "awaiting_email_verification",
+    "verification_ttl_seconds": 600,
+    "verification_fields": [
+      "#htx_email",
+      "#verCode"
+    ],
+    "verified_scope": "privacy_to_email_verification",
+    "unverified": [
+      "report_fields",
+      "photo_upload",
+      "preview",
+      "submit",
+      "receipt",
+      "status_sync"
+    ],
+    "caution": "市政信箱不能直接宣稱與電話1999共用案號或派工流程。"
+  },
+  "taichung": {
+    "name": "臺中市政府1999",
+    "entry": "https://talk.taichung.gov.tw/",
+    "channel": "portal_discovery",
+    "steps": [],
+    "stop": "entry_inspected",
+    "verified_scope": "entry_only",
+    "preferred_integration": "Apply for official Open311 create/query API before browser submission."
+  },
+  "tainan": {
+    "name": "臺南市政府1999",
+    "entry": "https://1999.tainan.gov.tw/",
+    "channel": "portal_discovery",
+    "steps": [
+      {
+        "action": "click",
+        "role": "button",
+        "name": "新增通報"
+      },
+      {
+        "action": "text_click",
+        "text": "道路維修"
+      },
+      {
+        "action": "checkpoint",
+        "text": "請確認已閱讀上述說明內容。",
+        "name": "category_notice"
+      },
+      {
+        "action": "click",
+        "role": "button",
+        "name": "確定"
+      },
+      {
+        "action": "wait",
+        "selector": "#Subj_Item"
+      },
+      {
+        "action": "block_mutations"
+      },
+      {
+        "action": "select",
+        "selector": "#Subj_Item",
+        "label": "行人步道毀損"
+      },
+      {
+        "action": "fill",
+        "selector": "#Subj_Content",
+        "value": "自動化流程測試草稿，未填地點或個人資料，不送出案件。"
+      },
+      {
+        "action": "checkpoint",
+        "text": "通報案件",
+        "name": "report_form_draft"
+      }
+    ],
+    "stop": "draft_fields_inspected_not_submitted",
+    "verified_scope": "category_to_report_form_local_draft",
+    "unverified": [
+      "location_map",
+      "photo_upload",
+      "contact_verification",
+      "submit",
+      "receipt",
+      "status_sync"
+    ]
+  }
+}
