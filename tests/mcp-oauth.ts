@@ -28,7 +28,18 @@ const denied=await endpoint(request({jsonrpc:'2.0',id:1,method:'tools/call',para
 const mcp=new Client({name:'oauth-test',version:'1'},{versionNegotiation:{mode:{pin:'2026-07-28'}}});
 await mcp.connect(new StreamableHTTPClientTransport(new URL(c.resource),{fetch:async(input,init)=>endpoint(new Request(input,init))}));
 const list=await mcp.listTools();assert.deepEqual(list.tools.map(t=>t.name).sort(),['add_observation','create_report','get_report','resolve_location','search_nearby_reports']);
-for(const tool of list.tools){assert.deepEqual(tool._meta?.securitySchemes,[{type:'oauth2',scopes:['openid']}]);}await mcp.close();ok('official MCP client initialize/list exposes exactly five OAuth tools without credentials');
+for(const tool of list.tools){
+ assert.deepEqual(tool._meta?.securitySchemes,[{type:'oauth2',scopes:['openid']}]);
+ if(tool.name==='create_report'||tool.name==='add_observation'){
+  assert.deepEqual(tool._meta?.['openai/fileParams'],['photo_file']);
+  assert.match(tool.description||'',/do not call create_report without a photo/);
+  const photo=tool.inputSchema.properties?.photo_file as {type:string;required:string[]};
+  assert.equal(photo.type,'object');assert(photo.required.includes('download_url'));assert(photo.required.includes('file_id'));
+  assert.deepEqual(Object.keys((photo as unknown as {properties:object}).properties).sort(),['download_url','file_id','file_name','mime_type']);
+  assert(!tool.inputSchema.properties?.photo_token);
+  if(tool.name==='create_report')assert(tool.inputSchema.required?.includes('photo_file'));
+ }
+}await mcp.close();ok('official MCP discovery exposes five OAuth tools and fileParams metadata with actionable attachment requirements');
 const fetchBefore=globalThis.fetch;let requests=0;
 try{
  globalThis.fetch=async(_input,init)=>{requests++;const headers=new Headers(init?.headers);assert.equal(headers.get('apikey'),c.publishable);assert.equal(headers.get('authorization'),'Bearer incoming-oauth');return new Response(null,{status:200});};

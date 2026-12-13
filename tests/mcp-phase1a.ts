@@ -20,7 +20,7 @@ let app=await startLocal(root,settings,secret);let client:Client;const clients:C
 const ok=(name:string)=>{passed.push(name);console.log('PASS '+name);};
 async function connect(index=0,legacy=false){const c=new Client({name:'roadtag-test',version:'0.1.0'},legacy?{supportedProtocolVersions:['2025-11-25']}:{versionNegotiation:{mode:{pin:'2026-07-28'}}});
  await c.connect(new StreamableHTTPClientTransport(new URL(app.origin+'/api/mcp'),{...(legacy?{protocolVersion:'2025-11-25'}:{}),requestInit:{headers:{authorization:'Bearer '+tokens[index]}}}));clients.push(c);return c;}
-async function call(name:ToolName,args:PublicRow,c=client){const result=await c.callTool({name,arguments:args});return result.structuredContent as {ok:boolean;data:PublicRow;error:{code:string}};}
+async function call(name:ToolName,args:PublicRow,c=client){const result=await c.callTool({name,arguments:args});return result.structuredContent as {ok:boolean;data:PublicRow;error:{code:string;message:string}};}
 async function denied(name:ToolName,args:PublicRow,code:string,c=client){
  const result=await call(name,args,c);assert.equal(result.ok,false);assert.equal(result.error.code,code);
  ok(name+' rejects '+code);
@@ -62,6 +62,14 @@ try{
  await denied('create_report',fields,'FORBIDDEN',other);await denied('create_report',fields,'FORBIDDEN',readOnly);
  for(const key of ['actor','admin','created_by','status','admin_note','official_source','before_image_path'])await denied('create_report',{...fields,[key]:key==='status'?'resolved':true},'INVALID_INPUT');
  await denied('create_report',{...fields,confirmed:false},'CONFIRMATION_REQUIRED');await denied('create_report',{...fields,photo_token:undefined},'PHOTO_REQUIRED');
+ const missingPhotoOp=randomUUID(),reportsBeforeMissing=(await app.backend.db.query<{n:number}>('select count(*)::int n from public.reports')).rows[0].n;
+ for(let retry=0;retry<2;retry++){
+  const missing=await call('create_report',{...fields,operation_id:missingPhotoOp,photo_token:undefined});
+  assert.equal(missing.ok,false);assert.equal(missing.error.code,'PHOTO_REQUIRED');
+  assert.match(String(missing.error.message),/案件尚未建立/);assert.match(String(missing.error.message),/photo_file/);assert.match(String(missing.error.message),/不要.*反覆重試/);
+ }
+ assert.equal((await app.backend.db.query<{n:number}>('select count(*)::int n from public.reports')).rows[0].n,reportsBeforeMissing);
+ ok('missing attachment gives actionable error and repeated attempts create no report');
  await denied('create_report',{...fields,operation_id:randomUUID(),photo_token:randomBytes(32).toString('base64url')},'PHOTO_TOKEN_INVALID');
  await denied('create_report',{...fields,operation_id:randomUUID()},'PHOTO_TOKEN_INVALID');
  const concurrentOp=randomUUID(),concurrentPhoto=await photo({operation_id:concurrentOp,report_id:concurrentOp,kind:'before',format:'jpeg'},processed,1);
