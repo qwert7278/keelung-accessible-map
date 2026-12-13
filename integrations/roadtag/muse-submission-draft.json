@@ -1,0 +1,23 @@
+{
+  "format": "roadtag_internal_submission_draft",
+  "vendorImportManifest": false,
+  "displayName": "路見不平 ROADTAG",
+  "description": "從通行障礙原照片整理內容、核對定位、查重、建案並回傳真實案件連結。",
+  "homepage": "https://roadtag.org",
+  "privacyPolicy": "https://roadtag.org/privacy",
+  "terms": "https://roadtag.org/terms",
+  "support": "https://roadtag.org/about",
+  "endpoint": "https://roadtag.org/api/mcp-chatgpt",
+  "authentication": "OAuth authorization code with PKCE S256; platform client registration and allowlist approval required",
+  "tools": [
+    {"name":"resolve_location","classification":"read"},
+    {"name":"search_nearby_reports","classification":"read"},
+    {"name":"get_report","classification":"read"},
+    {"name":"create_report","classification":"write","sensitiveClassification":"pending_platform_review"},
+    {"name":"add_observation","classification":"write","sensitiveClassification":"pending_platform_review"}
+  ],
+  "fileInput": {"status":"native_muse_transfer_not_verified","requiredProperties":["download_url","file_id"],"optionalProperties":["mime_type","file_name"]},
+  "reviewRequirementsPending": ["Muse developer account and business verification","Dedicated isolated test account","OAuth client and exact callback registration","Native attachment bridge verification","Demo recording and native positive/negative test results"],
+  "government1999Submission": false,
+  "status": "draft_not_submitted"
+}

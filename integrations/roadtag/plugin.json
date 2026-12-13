@@ -1,0 +1,28 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "roadtag",
+  "version": "0.1.0",
+  "description": "上傳通行障礙照片，由 AI 協助定位、查重、建立路見不平回報，並提供案件連結。",
+  "author": { "name": "Mason Man", "url": "https://roadtag.org" },
+  "homepage": "https://roadtag.org",
+  "repository": "https://github.com/qwert7278/keelung-accessible-map",
+  "keywords": ["taiwan", "accessibility", "roadtag"],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "路見不平 ROADTAG",
+        "shortDescription": "拍照回報通行障礙，取得案件連結",
+        "longDescription": "由 AI 整理使用者原照片，確認可靠位置、查詢附近案件、建立通行障礙回報並回傳真實案件連結。目前不代表政府1999已受理。",
+        "developerName": "Mason Man",
+        "websiteURL": "https://roadtag.org",
+        "supportURL": "https://roadtag.org/about",
+        "privacyPolicyURL": "https://roadtag.org/privacy",
+        "termsOfServiceURL": "https://roadtag.org/terms",
+        "defaultPrompt": ["幫我回報這張通行障礙照片，完成後給我案件連結。"],
+        "logo": "./assets/logo.png",
+        "composerIcon": "./assets/logo.png"
+      },
+      "onboardingSkill": "./skills/report-obstacle/SKILL.md"
+    }
+  }
+}

@@ -19,6 +19,7 @@
 ## 目前優先：跨 AI 助理完整照片回報
 
 - 2026-12-13 使用者決策：先完成 ChatGPT／Codex 以外 AI 助理的照片→定位→查重→ROADTAG建案→真實連結；優先核對 OpenAI Dots、Grok Bot、Meta Muse。1999 移至最後階段，既有政府瀏覽器探測保留，不先推正式送件。
+- 首批接入為 OpenAI Dots 與 Meta Muse；使用者目前只有 Dots 帳號，所以先以既有 ROADTAG App 做 Dots 原生驗收，Muse只準備接入資料，不標記為已連線。整合檔案見 `integrations/roadtag/`。
 - 每平台分別驗收 MCP連線、OAuth、原照片附件傳入、建案回讀與重試唯一性；不能因為支援MCP或讀取成功，就宣稱照片寫入已打通。共用ROADTAG後端與既有安全照片管線。
 - 目前OAuth維持核准client／使用者隔離，新增平台需對應註冊與測試；不放寬成匿名寫入或將service-role交給助理。ROADTAG不增加多餘確認回合，仍尊重各平台既有動作審核。
 
