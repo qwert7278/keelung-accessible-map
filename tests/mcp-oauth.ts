@@ -32,7 +32,10 @@ for(const tool of list.tools){
  assert.deepEqual(tool._meta?.securitySchemes,[{type:'oauth2',scopes:['openid']}]);
  if(tool.name==='create_report'||tool.name==='add_observation'){
   assert.deepEqual(tool._meta?.['openai/fileParams'],['photo_file']);
-  assert.match(tool.description||'',/do not call create_report without a photo/);
+  assert.match(tool.description||'',/不要再要求第二次確認/);
+  assert.match(tool.description||'',/只上傳照片但沒有回報意圖時不得擅自發布/);
+  assert.match(tool.description||'',/透過 photo_file 傳入使用者原照片/);
+  assert.match(tool.description||'',/回傳工具實際產生的案件連結/);
   const photo=tool.inputSchema.properties?.photo_file as {type:string;required:string[]};
   assert.equal(photo.type,'object');assert(photo.required.includes('download_url'));assert(photo.required.includes('file_id'));
   assert.deepEqual(Object.keys((photo as unknown as {properties:object}).properties).sort(),['download_url','file_id','file_name','mime_type']);
